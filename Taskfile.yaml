@@ -11,7 +11,7 @@ vars:
 tasks:
   default:
     desc: Start dev server with D2 diagram watching
-    deps: [render-d2]
+    deps: [render-d2, calcmark]
     cmds:
       - go run blog.go --serve {{if .BASE_URL}}--baseURL {{.BASE_URL}}{{end}}
     interactive: true
@@ -66,9 +66,14 @@ tasks:
     env:
       DIR: ""
 
+  calcmark:
+    desc: Evaluate ```cm fences into data/calcmark.json for the hugo-calcmark module
+    cmds:
+      - mkdir -p data && calcmark fences --hugo content -o data/calcmark.json
+
   build:
     desc: Build the site for production
-    deps: [render-d2]
+    deps: [render-d2, calcmark]
     cmds:
       - hugo --gc --minify
       - go run blog.go --pdf-only # Generate resume PDF from built HTML

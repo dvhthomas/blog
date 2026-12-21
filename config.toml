@@ -104,3 +104,12 @@ ignoreErrors = ["error-remote-getjson"]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+# CalcMark: renders ```cm fences with their results beside them. The
+# results come from data/calcmark.json, which `calcmark fences --hugo
+# content -o data/calcmark.json` writes before each build (see the deploy
+# workflow and Taskfile). The require line it adds to go.mod has no Go
+# imports, so `go mod tidy` would drop it: re-run `hugo mod get` after a tidy.
+[module]
+  [[module.imports]]
+    path = "github.com/CalcMark/go-calcmark/integrations/hugo-calcmark"
