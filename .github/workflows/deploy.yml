@@ -39,6 +39,7 @@ jobs:
         env:
             HUGO_VERSION: 0.162.0 # Locked version to ensure consistent builds
             D2_VERSION: 0.9.0 # Pinned so diagrams render the same on every deploy
+            CALCMARK_VERSION: v2.8.0 # Pinned so ```cm fences evaluate the same on every deploy
         steps:
             - name: Checkout
               uses: actions/checkout@v4
@@ -63,11 +64,15 @@ jobs:
               run: |
                   curl -fsSL https://d2lang.com/install.sh | sh -s -- --version v${D2_VERSION} --method standalone
                   echo "$HOME/.local/bin" >> $GITHUB_PATH
+            - name: Install CalcMark
+              run: go install github.com/CalcMark/go-calcmark/v2/cmd/calcmark@${CALCMARK_VERSION}
             - name: Setup Pages
               id: pages
               uses: actions/configure-pages@v5
             - name: Render D2 diagrams
               run: go run blog.go
+            - name: Evaluate CalcMark fences
+              run: mkdir -p data && calcmark fences --hugo content -o data/calcmark.json
             - name: Build with Hugo
               env:
                   HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

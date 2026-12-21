@@ -36,3 +36,6 @@ git-sim_media
 .claude
 # Compound Engineering extensions
 docs/
+
+# Written by `calcmark fences` before each build
+/data/calcmark.json

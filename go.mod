@@ -9,4 +9,7 @@ require (
 	github.com/fsnotify/fsnotify v1.9.0
 )
 
-require golang.org/x/sys v0.34.0 // indirect
+require (
+	github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221172938-8bd973e8abc0 // indirect
+	golang.org/x/sys v0.34.0 // indirect
+)
