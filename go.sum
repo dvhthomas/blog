@@ -1,9 +1,7 @@
 github.com/BurntSushi/toml v1.5.0 h1:W5quZX/G/csjUnuI8SUYlsHs9M38FC7znL0lIO+DvMg=
 github.com/BurntSushi/toml v1.5.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
-github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221161901-f97ea86a69ec h1:ewptBFHtpZ1rcCebhTrFSs/xtaQAis+etHvLdvv8yTo=
-github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221161901-f97ea86a69ec/go.mod h1:B4pMGFACu7izD4SCAar9D7bjZcyzDUr6Y051CVeWbKI=
-github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221172938-8bd973e8abc0 h1:RtT/IhtU/a8EGuK+6FTiaBKhy1TZkV9VYnESeW0F+r4=
-github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221172938-8bd973e8abc0/go.mod h1:B4pMGFACu7izD4SCAar9D7bjZcyzDUr6Y051CVeWbKI=
+github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261222175227-225cf5c52c20 h1:30u7eerUfbCPk/8pAfOfMdcYtm/vx0xtYYOd+4NsyFM=
+github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261222175227-225cf5c52c20/go.mod h1:B4pMGFACu7izD4SCAar9D7bjZcyzDUr6Y051CVeWbKI=
 github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
 github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
 golang.org/x/sys v0.34.0 h1:H5Y5sJ2L2JRdyv7ROF1he/lPdvFsd0mJHFw2ThKHxLA=
