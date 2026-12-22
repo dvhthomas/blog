@@ -10,6 +10,6 @@ require (
 )
 
 require (
-	github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261221172938-8bd973e8abc0 // indirect
+	github.com/CalcMark/go-calcmark/integrations/hugo-calcmark v0.0.0-20261222175227-225cf5c52c20 // indirect
 	golang.org/x/sys v0.34.0 // indirect
 )
