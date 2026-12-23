@@ -6,7 +6,7 @@ toc: true
 series: []
 summary: AlwaysMap makes a printed map of your life's journey, or the journey of someone you love. Here's what it does and why I made it.
 draft: false
-featured: false
+featured: true
 images: [hero.png]
 hero_alt: "An AlwaysMap world map with a red line from Seoul to Lagos, London, and Denver, joined by a blue line from Lagos onward"
 ---
