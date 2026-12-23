@@ -9,7 +9,7 @@ summary: |-
   Not "look how many commits I made" but "look at the quality and speed of
   issue resolution." The data tells the story.
 draft: false
-featured: true
+featured: false
 images: [calcmark-hero.gif]
 hero_alt: "CalcMark's side-by-side TUI — source on the left, live results on the right"
 ---
