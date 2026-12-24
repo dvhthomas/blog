@@ -99,7 +99,7 @@ CI needs the same two things in the same order: install `cm`, then run it before
 ```yaml
 - name: Install CalcMark
   env:
-    CALCMARK_VERSION: 2.12.0
+    CALCMARK_VERSION: 2.13.0
   run: |
     curl -sSfL "https://github.com/CalcMark/go-calcmark/releases/download/v${CALCMARK_VERSION}/calcmark_${CALCMARK_VERSION}_linux_amd64.tar.gz" |
       sudo tar -xz -C /usr/local/bin cm
@@ -117,7 +117,7 @@ The first version of the module put each fence in an HTML `<table>`, so a theme'
 
 ```html
 <div class="calcmark-line" data-variable="hotel">
-  <span class="calcmark-source"><code>hotel = nights * $140</code></span>
+  <span class="calcmark-source"><code><span class="calcmark-definition">hotel</span> = <span class="calcmark-variable">nights</span> * $140</code></span>
   <span class="calcmark-result">
     <span class="calcmark-arrow"> → </span>
     <span class="calcmark-value">$420.00</span>
@@ -127,16 +127,22 @@ The first version of the module put each fence in an HTML `<table>`, so a theme'
 
 The arrow is hidden by default. It's there for places that drop the stylesheet, such as a feed reader, where it keeps the line and its answer apart.
 
+Since [v2.13.0](https://github.com/CalcMark/go-calcmark/releases/tag/v2.13.0) the parts of a line have colors of their own, close to the ones on [calcmark.app](https://calcmark.app). A name gets a light tint where it's defined and a color where it's used, and functions and keywords (the `in` of `fuel in liters`) get another color.
+
 The two trip fences and the units one use the module's [default stylesheet](https://github.com/CalcMark/go-calcmark/blob/main/integrations/hugo-calcmark/assets/css/calcmark.css) with nothing added. It mixes its colors from the page's own text color, so it works on light and dark themes, and it keeps the site's code font. On a phone, a result that doesn't fit next to its line drops underneath it.
 
 ## Changing the Look
 
-There are five CSS variables for the common changes:
+There are nine CSS variables for the common changes:
 
 | Variable | What it sets |
 | --- | --- |
 | `--calcmark-width` | The narrowest a block of lines gets (`32rem` by default) |
 | `--calcmark-source-color` | The lines you wrote |
+| `--calcmark-definition-color` | The tint behind a name where it's defined |
+| `--calcmark-variable-color` | A name where it's used |
+| `--calcmark-function-color` | Function names |
+| `--calcmark-keyword-color` | Keywords |
 | `--calcmark-result-color` | The results |
 | `--calcmark-error-color` | Errors |
 | `--calcmark-leader-color` | The dotted leaders |
