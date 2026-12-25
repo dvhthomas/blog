@@ -19,11 +19,17 @@ You add the places that mattered, in order, and AlwaysMap draws the line that co
 
 One person's line is nice. It's even better with multiple people on the same map.
 
-Here's [Valentina and Mateo](https://alwaysmap.app/examples/continental-southern-cone). She starts in Valparaíso, he starts in Bariloche, and their lines meet in Buenos Aires. (They're made up, like everyone else in this post, but the map is real and you can click around in it.)
+Here's [Valentina and Mateo](https://alwaysmap.app/examples/continental-southern-cone). She starts in Valparaíso, he starts in Bariloche, and their lines meet in Buenos Aires. (They're made up, like the people in the pictures below, but the map is real and you can click around in it.)
 
 {{< figure src="valentina-and-mateo.png" alt="A map of Chile, Argentina, and Uruguay with a red line for Valentina and a blue line for Mateo meeting in Buenos Aires, next to a list of the places in Valentina's life" title="Two lives that meet in Buenos Aires." >}}
 
 Each stop can have a bit of story attached, like "Planned to stay a year. Stayed for seven."
+
+## Explore One Here
+
+This is a live map, not a picture. Press **Explore** and click around.
+
+{{< alwaysmap six-weeks-in-southeast-asia-8b73 "Six weeks in Southeast Asia" >}}
 
 ## Making a Map
 
