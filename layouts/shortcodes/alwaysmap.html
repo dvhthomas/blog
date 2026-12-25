@@ -1,0 +1,16 @@
+{{- /*
+  Embeds a live AlwaysMap map. Pass the last part of its address:
+  for https://alwaysmap.app/m/my-map-1a2b the id is my-map-1a2b.
+
+  Usage:
+    {{< alwaysmap my-map-1a2b >}}
+    {{< alwaysmap my-map-1a2b "Title read by screen readers" >}}
+
+  The map must be published, with embedding left on.
+*/ -}}
+{{- $id := .Get 0 -}}
+{{- $title := .Get 1 | default "A map made with AlwaysMap" -}}
+{{- if not $id -}}
+    {{- errorf "alwaysmap needs a map id: %s" .Position -}}
+{{- end -}}
+<iframe class="alwaysmap" src="https://alwaysmap.app/embed/{{ $id | urls.PathEscape }}" title="{{ $title }}" width="100%" height="480" loading="lazy"></iframe>
