@@ -32,7 +32,7 @@ For a case study in `content/work/`, use the [work-article](.agents/skills/work-
 | `d2` | `{{</* d2 src="file.d2" */>}}` with optional `width="50%"` |
 | `vega` | `{{</* vega id="chart" spec="data.json" */>}}` |
 | `mermaid` | `{{</* mermaid */>}}...{{</* /mermaid */>}}` |
-| `alwaysmap` | `{{</* alwaysmap my-map-1a2b */>}}` (last part of the map's URL; optional second value is the title) |
+| `alwaysmap` | `{{</* alwaysmap my-map-1a2b */>}}` (last part of the map's URL; optional second and third values are the title and the height in pixels) |
 | `code` | `{{% code file="hello.py" lang="python" %}}` |
 | `github` | `{{</* github path="blog.go" */>}}` (defaults to `main` branch) |
 | `gist` | `{{</* gist dvhthomas 239909 */>}}` |
