@@ -27,7 +27,7 @@ Each stop can have a bit of story attached, like "Planned to stay a year. Stayed
 
 ## Explore One Here
 
-This is a live map, not a picture. Press **Explore** and click around.
+This is a live map, not a picture. Drag it to turn the globe, use **+** and **−** to zoom, and tap a place in the list to go there.
 
 {{< alwaysmap six-weeks-in-southeast-asia-8b73 "Six weeks in Southeast Asia" >}}
 
