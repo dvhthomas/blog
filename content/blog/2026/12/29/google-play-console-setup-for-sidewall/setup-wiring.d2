@@ -1,0 +1,45 @@
+direction: down
+
+classes: {
+    local: {
+        style.fill: "#E8F4FD"
+    }
+    gcp: {
+        style.fill: "#FFF3E0"
+    }
+    play: {
+        style.fill: "#E8F5E9"
+    }
+    gh: {
+        style.fill: "#F3E5F5"
+    }
+}
+
+onetime: One-Time Setup {
+    direction: right
+
+    keystore: Local Keystore\n(init-keystore.sh) { class: local }
+    gcp_sa: Google Cloud\nEnable Play API +\nService Account + JSON Key { class: gcp }
+    play_console: Google Play Console\nCreate App + First .aab +\nTester List + Invite SA Email { class: play }
+    gh_secrets: GitHub Repo Secrets\n4 Keystore Secrets +\nGOOGLE_PLAY_SERVICE_ACCOUNT_JSON { class: gh }
+
+    keystore -> gh_secrets: 4 signing secrets
+    gcp_sa -> play_console: Copy SA email\n(Users and permissions)
+    gcp_sa -> gh_secrets: Copy JSON key
+    play_console -> gh_secrets: Package name\n(me.bitsby.sidewall)
+}
+
+release: Every Release After That {
+    direction: right
+
+    tag: git tag v0.x.y\n&& git push { class: local }
+    actions: GitHub Actions\nrelease.yml\n(test + build .aab) { class: gh }
+    internal: Google Play\nInternal Testing Track { class: play }
+    phone: Your Phone\n(+ Invited Testers) { class: local }
+
+    tag -> actions
+    actions -> internal: r0adkll/upload-google-play
+    internal -> phone: Play Store update
+}
+
+onetime.gh_secrets -> release.actions: Used at build time
