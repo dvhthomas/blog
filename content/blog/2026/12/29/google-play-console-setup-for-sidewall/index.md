@@ -1,7 +1,7 @@
 ---
 title: Setting Up Google Play Internal Testing for Sidewall
 date: 2026-12-29T09:35:00-08:00
-tags: [android, google-play, github-actions, side-projects]
+tags: [sidewall, android, google-play, github-actions, side-projects]
 toc: true
 series: []
 summary: Notes for my future self on getting a personal Android app onto a phone through Google Play Internal Testing and GitHub Actions, and all the console-hopping it took the first time.
