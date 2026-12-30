@@ -163,7 +163,7 @@ Modern phones and car head units pack three different processors that can run an
 
 Unlike CPUs (ARM64, x86) or GPUs (OpenCL, Vulkan, SPIR-V), there is still no universal instruction set for NPUs. That comes down to three practical realities:
 
-- **The hardware hasn't settled.** Every chipmaker builds NPUs differently: different matrix and systolic-array shapes, small on-chip SRAM scratchpads that the compiler has to schedule by hand, and fast-moving quantization formats (INT8, INT4, FP8, block-scaled). Freezing a low-level instruction set too early would lock out hardware changes.
+- **The hardware hasn't settled.** Every chipmaker builds NPUs differently: different-sized grids of tiny math calculators wired together, tiny built-in memory workbenches (just a few megabytes) that the compiler has to choreograph by hand instead of relying on automatic CPU caches, and fast-moving ways to pack numbers smaller (8-bit or 4-bit whole numbers, 8-bit decimals, or groups of numbers sharing a single scaling factor). Freezing a low-level instruction set too early would lock out hardware changes.
 - **Each vendor differentiates on its own stack.** Just like NVIDIA's CUDA on desktop GPUs, Qualcomm (QNN), MediaTek (NeuroPilot), Google (Tensor), and Apple (Neural Engine) ship proprietary compilers tuned closely to their own silicon.
 - **OS-level abstractions couldn't keep up.** Android actually tried to provide a universal OS-level NPU API with [NNAPI](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide), and ended up deprecating the NDK API in Android 15 because the OS release cycle couldn't keep pace with new NPU hardware and LLM operators.
 
