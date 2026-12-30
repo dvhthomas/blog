@@ -8,7 +8,7 @@ summary: "Sidewall is an offline Android app that reads bicycle tire markings. I
 draft: false
 featured: false
 images: [hero.png]
-hero_alt: "Sidewall promotional graphic showing 100% offline bike tire scanning, a Scan Result card for a 700x37C tire with inner tube recommendation, and a Show Mechanic card"
+hero_alt: "Sidewall banner in cobalt blue with the tagline Snap any bike tire sidewall, 100% Offline Zero Cloud, and a phone showing a 700x37C tire and 700x35-45c Presta inner tube recommendation"
 ---
 
 Look at the App Info screen of [Sidewall](https://github.com/dvhthomas/sidewall), an open-source Android app I built to read bicycle tire markings and tell you what inner tube to buy.
@@ -113,6 +113,8 @@ In the default **Auto (Best Local AI)** mode, [`SidewallReaderCoordinator.kt`](h
 4. If neither vision model is ready (or either throws an error), fall back to the OCR output.
 
 The AI model's only job is to transcribe the literal markings it sees on the rubber. It never calculates tire or tube compatibility. Once Sidewall has the raw text, a deterministic Kotlin library ([`:core-tire`](https://github.com/dvhthomas/sidewall/tree/main/core-tire/src/commonMain/kotlin/dev/sidewall/core)) parses the numbers and matches inner tubes, so the model can't hallucinate a tube size.
+
+{{< figure src="scan-result.png" w="360" alt="Sidewall Scan Result screen showing a 700x37C (37-622) tire with 50-85 PSI pressure and a matching 700x35-45c inner tube recommendation with Presta valve guidance" title="The deterministic output from :core-tire once the AI hands over raw text." >}}
 
 ## What About Plain AOSP Devices (Like AAOS Cars)?
 
