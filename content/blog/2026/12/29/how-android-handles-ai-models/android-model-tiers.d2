@@ -1,0 +1,55 @@
+direction: down
+
+phone: "Android Phone" {
+  style.fill: "#f8fafc"
+
+  app: "Sidewall App (No INTERNET permission)" {
+    style.fill: "#ecfdf5"
+    style.stroke: "#047857"
+
+    picker: "SidewallReaderCoordinator\n(Model Picker)" {
+      style.fill: "#ffffff"
+      style.stroke: "#047857"
+    }
+
+    tier1: "1. Bundled in APK\nML Kit OCR\n(~few MB · always ready · ~100 ms)" {
+      style.fill: "#d1fae5"
+      style.stroke: "#059669"
+    }
+
+    tier3: "3. Imported by User\nLiteRT-LM Runtime + .litertlm\n(filesDir/models/ · GPU or CPU)" {
+      style.fill: "#fef3c7"
+      style.stroke: "#d97706"
+    }
+
+    picker -> tier1: "in-process"
+    picker -> tier3: "in-process"
+  }
+
+  os: "Android OS + Google Play Services" {
+    style.fill: "#eff6ff"
+    style.stroke: "#1d4ed8"
+
+    aicore: "2. Android AICore\nGemini Nano (shared across apps)\nPrivate Compute Core · no direct internet" {
+      style.fill: "#dbeafe"
+      style.stroke: "#2563eb"
+    }
+
+    pcs: "Private Compute Services\n(open-source companion via Play)" {
+      style.fill: "#e0e7ff"
+      style.stroke: "#4338ca"
+    }
+
+    aicore -> pcs: "requests download"
+  }
+
+  app.picker -> os.aicore: "local IPC"
+}
+
+cloud: "Google Servers\n(One-time Wi-Fi download)" {
+  shape: cloud
+  style.fill: "#f1f5f9"
+  style.stroke: "#64748b"
+}
+
+phone.os.pcs -> cloud: "fetches weights once"

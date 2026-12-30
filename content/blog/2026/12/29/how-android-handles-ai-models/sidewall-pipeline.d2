@@ -1,0 +1,61 @@
+direction: down
+
+photo: "Tire Sidewall Photo\n→ ImageEnhancer (Raw + CLAHE)" {
+  style.fill: "#f1f5f9"
+  style.stroke: "#475569"
+}
+
+ocr: "Run ML Kit OCR\n(3 passes · ~100 ms · always first)" {
+  style.fill: "#dcfce7"
+  style.stroke: "#16a34a"
+}
+
+has_nano: "Gemini Nano\nAVAILABLE?" {
+  shape: diamond
+  style.fill: "#eff6ff"
+  style.stroke: "#2563eb"
+}
+
+run_nano: "Run Gemini Nano\n(raw + CLAHE) & merge with OCR" {
+  style.fill: "#dbeafe"
+  style.stroke: "#2563eb"
+}
+
+ocr_ok: "OCR found\na tire size?" {
+  shape: diamond
+  style.fill: "#f0fdf4"
+  style.stroke: "#16a34a"
+}
+
+has_litert: "LiteRT-LM .litertlm\nimported?" {
+  shape: diamond
+  style.fill: "#fffbeb"
+  style.stroke: "#d97706"
+}
+
+run_litert: "Run LiteRT-LM\n(raw + CLAHE) & merge with OCR" {
+  style.fill: "#fef3c7"
+  style.stroke: "#d97706"
+}
+
+text: "Raw Literal Text Only\n(e.g. \"37-622\", \"700x35C\", \"50-85 PSI\")" {
+  style.fill: "#ffffff"
+  style.stroke: "#64748b"
+}
+
+core: ":core-tire (Pure Kotlin · Deterministic · No AI)\nISO/ETRTO math · Inner tubes · Sizing-trap warnings" {
+  style.fill: "#ede9fe"
+  style.stroke: "#6d28d9"
+}
+
+photo -> ocr
+ocr -> has_nano
+has_nano -> run_nano: "Yes"
+has_nano -> ocr_ok: "No"
+ocr_ok -> text: "Yes (use OCR)"
+ocr_ok -> has_litert: "No"
+has_litert -> run_litert: "Yes"
+has_litert -> text: "No (fallback to OCR)"
+run_nano -> text
+run_litert -> text
+text -> core: "deterministic parsing"

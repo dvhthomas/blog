@@ -1,0 +1,52 @@
+direction: down
+
+app: "Your App: Sidewall (Amber · ships in APK)" {
+  style.fill: "#fffbeb"
+  style.stroke: "#b45309"
+
+  direct: "ML Kit OCR & LiteRT-LM\nBundled in APK (+ user .litertlm)\nNo Play · No AICore" {
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+  }
+
+  genai: "ML Kit GenAI Prompt API\nClient ONLY for calling\nGemini Nano in AICore" {
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+  }
+}
+
+play: "Google Play Layer (Blue · updated via Play)\nGoogle Play Services + Private Compute Services" {
+  style.fill: "#eff6ff"
+  style.stroke: "#1d4ed8"
+}
+
+os: "Android OS / AOSP (Green · zero built-in AI models)" {
+  style.fill: "#ecfdf5"
+  style.stroke: "#047857"
+
+  drivers: "Android OS Plumbing\nApp sandbox (blocks INTERNET)\nFile picker · GPU / CPU drivers" {
+    style.fill: "#d1fae5"
+    style.stroke: "#059669"
+  }
+
+  pcc: "Private Compute Core\n(Green · OS locked room · no internet)" {
+    style.fill: "#d1fae5"
+    style.stroke: "#059669"
+
+    aicore: "Android AICore\n(Blue · Google Play app)\nRuns Gemini Nano locally" {
+      style.fill: "#dbeafe"
+      style.stroke: "#2563eb"
+    }
+  }
+}
+
+hw: "Phone Hardware (Gray · CPU · GPU · NPU / TPU · Camera)" {
+  style.fill: "#f1f5f9"
+  style.stroke: "#475569"
+}
+
+app.direct -> os.drivers: "runs directly on OS"
+app.genai -> os.pcc.aicore: "photo + prompt\n(local IPC)"
+play -> os.pcc.aicore: "updates AICore &\nfetches weights"
+os.drivers -> hw
+os.pcc.aicore -> hw

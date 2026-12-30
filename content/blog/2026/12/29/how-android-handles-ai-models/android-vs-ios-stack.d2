@@ -1,0 +1,41 @@
+direction: down
+
+android: "Android (Sidewall)" {
+  style.fill: "#ecfdf5"
+  style.stroke: "#047857"
+  grid-columns: 1
+
+  a1: "1. Fast OCR\nML Kit (bundled in APK)" {
+    style.fill: "#ffffff"
+  }
+  a2: "2. OS-Managed Model\nGemini Nano (AICore)" {
+    style.fill: "#dbeafe"
+  }
+  a3: "3. Bring-Your-Own\nLiteRT-LM (OpenCL / CPU)" {
+    style.fill: "#fef3c7"
+  }
+}
+
+ios: "iPhone (iOS)" {
+  style.fill: "#eff6ff"
+  style.stroke: "#1d4ed8"
+  grid-columns: 1
+
+  i1: "1. Fast OCR\nVision (built into iOS)" {
+    style.fill: "#ffffff"
+  }
+  i2: "2. OS-Managed Model\nApple Foundation Models" {
+    style.fill: "#dbeafe"
+  }
+  i3: "3. Bring-Your-Own\nLiteRT-LM (Metal) / MLX / Core ML" {
+    style.fill: "#fef3c7"
+  }
+}
+
+shared: "Shared Sizing Engine: :core-tire (KMP · JVM + iOS)\nDeterministic tire parsing & tube matching" {
+  style.fill: "#ede9fe"
+  style.stroke: "#6d28d9"
+}
+
+android -> shared: "raw text"
+ios -> shared: "raw text"
